@@ -39,6 +39,13 @@
             //yes / examble if we have a library we want to search a book using name or using ISBN so we need to make a teo indexer to do this 
 
             #endregion
+            #region Q4_part1
+            //a)What does the `static` keyword mean on `TotalOrders`? How is it different from the `Item` field?
+            // mean -> the field can't access by object can acess with whole class
+            //item access by object
+            //b) Can a static method inside `Order` access the `Item` field directly? Why or why not?
+            //no because static belong to the class not to object so can't access instance field in it 
+            #endregion
         }
     }
 }
