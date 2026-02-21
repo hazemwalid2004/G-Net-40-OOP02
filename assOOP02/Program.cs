@@ -29,6 +29,16 @@
              * }
              */
             #endregion
+            #region Q3_part1
+            //a) What is `this[int index]` called? Explain its purpose.
+            // this is a indexer 
+            //control data and provide array like access to object 
+            //b) What happens if someone writes `register[10] = "Ali";` ? How would you make the indexer safer?
+            //exception error / we make a condition to ensure the length array
+            //c) Can a class have more than one indexer? If yes, give an example of when that would be useful.
+            //yes / examble if we have a library we want to search a book using name or using ISBN so we need to make a teo indexer to do this 
+
+            #endregion
         }
     }
 }
