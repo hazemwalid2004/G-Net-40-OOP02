@@ -14,6 +14,21 @@
             // c) Explain why exposing fields directly (as public) is considered a bad practice in OOP.
             // because this will make a invalid and make bugs
             #endregion
+            #region Q2_part2
+            //What is the difference between a field and a property in C#?
+            // field -> can't validate it and access direct / property -> can validate it and controll acess
+            //Can a property contain logic?
+            //yes 
+            // Give an example of a read-only property that returns a calculated value.
+            /*
+             * private int price 
+             * private int totalpieces
+             * public int total
+             * {
+             * get {return price * totalpieces }
+             * }
+             */
+            #endregion
         }
     }
 }
