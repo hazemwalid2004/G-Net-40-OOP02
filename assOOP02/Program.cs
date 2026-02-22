@@ -1,4 +1,6 @@
-﻿namespace assOOP02
+﻿using System;
+
+namespace assOOP02
 {
     internal class Program
     {
@@ -45,6 +47,49 @@
             //item access by object
             //b) Can a static method inside `Order` access the `Item` field directly? Why or why not?
             //no because static belong to the class not to object so can't access instance field in it 
+            #endregion
+            #region Part2
+            TicketSystem[] tickets=new TicketSystem[3];
+            Cinema cinema=new Cinema();
+            for (int i = 0; i < tickets.Length; i++)
+            {
+               
+                Console.WriteLine($"Enter date for ticket {i+1}:");
+                Console.WriteLine("Movie Name:");
+                String Movie = Console.ReadLine();
+                Console.WriteLine("Ticket Type (0 = Standard, 1 = VIP, 2 = IMAX):");
+                type type01 = (type)Enum.Parse(typeof(type), Console.ReadLine());
+                Console.WriteLine("Seat Row (A, B, C...)");
+                char seatRow = char.Parse(Console.ReadLine());
+                Console.WriteLine("Seat Number:");
+                int seatNumber = int.Parse(Console.ReadLine());
+                Console.WriteLine("Price:");
+                decimal pri = decimal.Parse(Console.ReadLine());
+                tickets[i] = new TicketSystem(Movie,type01,new seatlocation(seatRow,seatNumber),pri);
+                //tickets[i].movieName = Movie;
+                //tickets[i].Type = type01;
+                //tickets[i].Seat=new seatlocation(seatRow, seatNumber);
+                //tickets[i].price = pri;
+                cinema.AddTicket(tickets[i]);
+            }
+            Console.WriteLine("======All tickets======");
+            for (int i = 0; i < tickets.Length; i++)
+            {
+                Console.WriteLine($"Ticket # {i+1}| {tickets[i].movieName} | {tickets[i].Type} | seat : {tickets[i].Seat.toString()} | Price:{tickets[i].price} EGP | After Tax : {tickets[i].PriceAfterTax} EGP");
+            }
+            Console.WriteLine("Enter movie name To search:");
+            String? Movie1 = Console.ReadLine();
+            if (cinema[Movie1] != null)
+            {
+                Console.WriteLine($"found:{cinema[Movie1].movieName} | {cinema[Movie1].Type} | seat:{cinema[Movie1].Seat.toString()} | Price:{cinema[Movie1].price}");
+            }
+            else
+                Console.WriteLine("Not found");
+            Console.WriteLine("======statistics=======");
+            Console.WriteLine($"Total Tickets sold : {TicketSystem.GetTotalTicketsSold()}");
+            Console.WriteLine($"Bokking Referance 1:{BookingHelper.GenerateBookingReference()}");
+            Console.WriteLine($"Bokking Referance 2:{BookingHelper.GenerateBookingReference()}");
+            Console.WriteLine($"Group Discount(5 tickets*80 EGP):{BookingHelper.CalcGroupDiscount(5,80)} EGP (10% off Applied)");
             #endregion
         }
     }
